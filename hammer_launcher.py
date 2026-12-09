@@ -614,8 +614,6 @@ def autohammer(updatefolder,updatename):
         hammerplusplustype = "2013mp"
     elif gamename in gmodbranch:
         hammerplusplustype = "gmod"
-        version = "8872"
-        frozenbuild = True
     elif gamename in portal2branch:
         hammerplusplustype = "portal2"
     elif gamename in l4d2branch:
@@ -1866,7 +1864,7 @@ def setuphammer_part2():
         print("couldnt get version number from online")
 
     #game specific configuring.
-    noupdate = ['csgo legacy','counter-strike global offensive', 'garrysmod']
+    noupdate = ['csgo legacy','counter-strike global offensive']
     if gamename in noupdate:
         print("not autoupdating this hammer++")
         version = "0"
