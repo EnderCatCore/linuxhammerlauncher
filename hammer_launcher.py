@@ -1,4 +1,4 @@
-from tkinter import *  
+from tkinter import *
 import os
 import sys
 import getopt
@@ -1154,8 +1154,8 @@ def launchhammer(game, title, version, lineupdate):
         print("cp -r '" + gamefolderfinder + "/binwin/' '" + gamefolderfinder + "/bin/'" )
         os.system("cp -r '" + gamefolderfinder + "/binwin/' '" + gamefolderfinder + "/bin/'" )
     elif titlelowered in mergecopybins:
-        print("cp -r '" + gamefolderfinder + "/binwin/'* '" + gamefolderfinder + "/bin/'" )
-        os.system("cp -r '" + gamefolderfinder + "/binwin/'* '" + gamefolderfinder + "/bin/'" )
+        print("cp -r -u '" + gamefolderfinder + "/binwin/'* '" + gamefolderfinder + "/bin/'" )
+        os.system("cp -r -u '" + gamefolderfinder + "/binwin/'* '" + gamefolderfinder + "/bin/'" )
     
     #game specific stuff
     #game specific stuff will go here, like launching portal 2 hammer after copying binwin to default bin
