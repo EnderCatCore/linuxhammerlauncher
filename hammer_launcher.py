@@ -516,9 +516,8 @@ def checkproton():
             time.sleep(1)
             subwindow('protonenable')
     elif gamename in x64branch:
-        if os.path.exists(gamefolderpath + "bin/win64/d3dcompiler_43.dll") == False:
+        if os.path.exists(gamefolderpath + "bin/win64/tier0.dll") == False:
             time.sleep(1)
-            print("CHECKING FOR X64 BRANCH NOW")
             subwindow('protonenable')
     elif gamename == "team fortress 2 classified":
         if os.path.exists(gamefolderpath + "bin/x64/tier0.dll") == False:
@@ -910,19 +909,11 @@ Void Linux install command: 'sudo xbps-install zstd'",\
         
     #proton set up window
     if subwintype == 'protonenable':
-        #root.geometry('414x100')
-        if gamename == "garrysmod":
-            lbl = Label(root, text = "Windows bin folder not detected.\nOpen Steam, enable the x86_64 branch, and enable Proton for\nGarry's Mod before continuing! You can turn off Proton later.\n\n \
-            This window should auto-detect Proton on its own.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
-            lbl.grid(row=0, column=0)
-            root.update()
-            checkproton()
-        else:
-            lbl = Label(root, text = "Windows bin folder not detected.\nOpen Steam and enable Proton for this game before continuing.\nYou can turn off Proton later.\n\n \
-            This window should auto-detect Proton on its own.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
-            lbl.grid(row=0, column=0)
-            root.update()
-            checkproton()
+        lbl = Label(root, text = "Windows bin folder not detected.\nOpen Steam and enable Proton for this game before continuing.\nYou can turn off Proton later.\n\n \
+        This window should auto-detect Proton on its own.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
+        lbl.grid(row=0, column=0)
+        root.update()
+        checkproton()
         
     #P2SDK set up window for portal 2
     if subwintype == 'p2sdkenable':
@@ -1209,8 +1200,20 @@ def launchhammer(game, title, version, lineupdate):
         print('WINEPREFIX="' + configpath + 'prefix/" ' + configpath + 'runner/wine-9.0.1/bin/wine ' + '"' + game + '"')
         os.system('WINEPREFIX="' + configpath + 'prefix/" ' + configpath + 'runner/wine-9.0.1/bin/wine ' + '"' + game + '"')
     elif state_usesyswine == True:
-        print('WINEPREFIX="' + configpath + 'prefix/" ' + 'wine ' + '"' + game + '"')
-        os.system('WINEPREFIX="' + configpath + 'prefix/" ' + 'wine ' + '"' + game + '"')
+        #fix for wine using wine64 as its name for some reason
+        print(os.popen("which wine").read())
+        if os.popen("which wine").read() == "":
+            print("could not find wine. looking for wine64...")
+            if os.popen("which wine64").read() == "":
+                openpopup("System Wine Error","Could not find your system wine installation.\nPlease disable Use System Wine in settings.",\
+                "OK",None,None,None)
+                root.quit()
+            else:
+                print('WINEPREFIX="' + configpath + 'prefix/" ' + 'wine64 ' + '"' + game + '"')
+                os.system('WINEPREFIX="' + configpath + 'prefix/" ' + 'wine64 ' + '"' + game + '"')
+        else:
+            print('WINEPREFIX="' + configpath + 'prefix/" ' + 'wine ' + '"' + game + '"')
+            os.system('WINEPREFIX="' + configpath + 'prefix/" ' + 'wine ' + '"' + game + '"')
     root.quit()
 
 def clicked():
@@ -2405,11 +2408,11 @@ def openpopup(dtitle,dtext,db1text,db1action,db2text,db2action):
     padding = Frame(dialog,bg=colors_framebackground,height=10)
     padding.grid(row=2, column=0, sticky="ew")
 
-    if not db1text == "":
+    if not (db1text == "" or db1text == None):
         btn1 = Button(dialog,text=db1text, fg=colors_primarytext, command=lambda: popupbtnhandler(db1action), bg=colors_framebackground, activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, anchor="w", highlightthickness=0)
         btn1.grid(row=3, column=0)
         print("added button 1")
-    if not db2text == "":
+    if not (db2text == "" or db2text == None):
         btn2 = Button(dialog,text=db2text, fg=colors_primarytext, command=lambda: popupbtnhandler(db2action), bg=colors_framebackground, activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, anchor="w", highlightthickness=0)
         btn2.grid(row=3, column=1)
         print("added button 2")

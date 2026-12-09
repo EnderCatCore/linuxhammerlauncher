@@ -38,7 +38,7 @@ Please note that immutable distros (such as SteamOS and Bazzite) will most likel
 | Team Fortress 2 | Yes | Yes | Yes | Yes | No |
 | Portal | Yes | Yes | Yes | Yes | Yes |
 | Portal 2 | Yes | Yes | No | Yes | Yes |
-| Garry's Mod **(x86-64 branch *****ONLY*****)** | Yes | Yes ([More info](https://github.com/EnderCatCore/linuxhammerlauncher/issues/11)) | Yes | Yes | Yes |
+| Garry's Mod | Yes | Yes | **NO** ([More info](https://github.com/EnderCatCore/linuxhammerlauncher/issues/11)) | Yes | Yes | Yes |
 | Day of Defeat: Source | Yes | Yes | Yes | Yes | No |
 | Left 4 Dead | **NO** | N/A | N/A | No | No |
 | Left 4 Dead 2 | Yes | Yes | No | Yes | Yes |
@@ -144,3 +144,10 @@ If you'd like to change some settings in Linux Hammer Launcher, you can do so by
 ---
 
 Once you're done changing things to how you like, you can press the *Back* button to return to the main menu.
+
+## Troubleshooting
+- If a recent game update broke Linux Hammer Launcher, you should run the setup for your game again. This usually fixes issues with binwin.
+- If a Hammer++ instance isn't properly updating, you might have to manually update it. Make sure to copy the contents of the zip into the binwin folder as well, if it exists.
+- If Hammer++ is crashing on launch, it might be worth deleting the wineprefix LHL uses in ~/.config/linuxhammerlauncher/prefix. **You ***MUST*** run setup for a game again before launching the Hammer++ instance.**
+
+If these steps don't work, please create an issue and tell us which game you're using LHL with alongside your issue. **If we can't figure out how to fix something, we won't be able to provide support. We cannot guarantee that we can fix every issue. If you have a fix for an issue, feel free to open a pull request.**
