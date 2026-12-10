@@ -516,7 +516,7 @@ def checkproton():
             time.sleep(1)
             subwindow('protonenable')
     elif gamename in x64branch:
-        if os.path.exists(gamefolderpath + "bin/win64/tier0.dll") == False:
+        if os.path.exists(gamefolderpath + "bin/win64/client.dll") == False:
             time.sleep(1)
             subwindow('protonenable')
     elif gamename == "team fortress 2 classified":
@@ -909,8 +909,12 @@ Void Linux install command: 'sudo xbps-install zstd'",\
         
     #proton set up window
     if subwintype == 'protonenable':
-        lbl = Label(root, text = "Windows bin folder not detected.\nOpen Steam and enable Proton for this game before continuing.\nYou can turn off Proton later.\n\n \
-        This window should auto-detect Proton on its own.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
+        if gamename == "garrysmod":
+            lbl = Label(root, text = "Windows bin folder not detected.\nOpen Steam, enable the x86_64 branch, and enable Proton for\nGarry's Mod before continuing! You can turn off Proton later.\n\n \
+            This window should auto-detect Proton on its own.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
+        else:
+            lbl = Label(root, text = "Windows bin folder not detected.\nOpen Steam and enable Proton for this game before continuing.\nYou can turn off Proton later.\n\n \
+            This window should auto-detect Proton on its own.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
         lbl.grid(row=0, column=0)
         root.update()
         checkproton()
