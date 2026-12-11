@@ -146,11 +146,11 @@ If you'd like to change some settings in Linux Hammer Launcher, you can do so by
 Once you're done changing things to how you like, you can press the *Back* button to return to the main menu.
 
 ## Troubleshooting
-- If a recent game update broke Linux Hammer Launcher, you should try running the setup for your game again. **Make sure to enable Proton (and use the correct branch for Garry's Mod) for your game before running setup again, or else the game's files won't be properly be copied to binwin!**
+- If a recent game/Hammer++ update broke that game's Hammer instance, you should try running the setup for your game again. **Make sure to enable Proton (and use the correct branch for Garry's Mod) for your game before running setup again, or else the game's files won't be properly be copied to binwin!**
 - If a Hammer++ instance isn't properly updating, you might have to manually update it. Make sure to copy the contents of the zip into the binwin folder as well, if it exists.
 - If Hammer++ is crashing on launch, it might be worth deleting the wineprefix LHL uses in ~/.config/linuxhammerlauncher/prefix. **You ***MUST*** run setup for a game again before launching the Hammer++ instance.**
-- If Linux Hammer Launcher's appimage isn't working, it may be because you overwrote/merged the old release with the new one. You must delete the old release (_internal folder & Linux Hammer Launcher.appimage) if you are putting the new release in the same folder.
-- If Hammer++ is having rendering issues or not launching correctly, make sure Use System Wine is off.
+- If Linux Hammer Launcher's appimage isn't working, it may be because you overwrote/merged the old release with the new one. You must delete the old release (_internal folder & Linux Hammer Launcher.appimage) if you are putting the new release in the same folder. If that doesn't fix it, try cloning the repository and run LHL from source.
+- If your Hammer instances are having rendering issues or not launching correctly, make sure Use System Wine is off.
 - A fix for your issue may not be in a release yet. Try cloning the repository and running LHL from the source code.
 
 If these steps don't work, please create an issue and tell us which game you're using LHL with alongside your issue. **If we can't figure out how to fix something, we won't be able to provide support. We cannot guarantee that we can fix every issue. If you have a fix for an issue, feel free to open a pull request.**
