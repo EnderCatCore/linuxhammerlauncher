@@ -146,7 +146,7 @@ If you'd like to change some settings in Linux Hammer Launcher, you can do so by
 Once you're done changing things to how you like, you can press the *Back* button to return to the main menu.
 
 ## Troubleshooting
-- If a recent game update broke Linux Hammer Launcher, you should run the setup for your game again. This usually fixes issues with binwin.
+- If a recent game update broke Linux Hammer Launcher, you should try running the setup for your game again. **Make sure to enable proton (and use the correct branch for Garry's Mod) for your game before running setup again, or else the game's files won't be properly set up!**
 - If a Hammer++ instance isn't properly updating, you might have to manually update it. Make sure to copy the contents of the zip into the binwin folder as well, if it exists.
 - If Hammer++ is crashing on launch, it might be worth deleting the wineprefix LHL uses in ~/.config/linuxhammerlauncher/prefix. **You ***MUST*** run setup for a game again before launching the Hammer++ instance.**
 - If Linux Hammer Launcher's appimage isn't working, it may be because you overwrote/merged the old release with the new one. You must delete the old release (_internal folder & Linux Hammer Launcher.appimage) if you are putting the new release in the same folder.
