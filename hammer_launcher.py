@@ -516,7 +516,7 @@ def checkproton():
             time.sleep(1)
             subwindow('protonenable')
     elif gamename in x64branch:
-        if os.path.exists(gamefolderpath + "bin/win64/client.dll") == False:
+        if os.path.exists(gamefolderpath + "bin/win64/d3dcompiler_43.dll") == False:
             time.sleep(1)
             subwindow('protonenable')
     elif gamename == "team fortress 2 classified":
