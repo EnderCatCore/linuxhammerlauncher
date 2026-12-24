@@ -40,15 +40,20 @@ import getpass
 
 -test tools++ with all games. since tools++ now supports every game apparently.. now we can probably just set up tools++ for every game without any issue. hopefully.
 
-'''
-#--------
+-implement autoupdates. use a version.txt or smth and compare the version number in code using if LATESTVERSION > LHLVERSION or smth
 
+'''
+
+#--------
 ''' games to add support to
 half life source (might be easy if we snag the gameinfo? im guessing we can reuse hl1mp stuff but not sure)
 '''
 # freak
 print("if youre opening this in the terminal because something went wrong, im sorry.")
 
+# release version for update check. string is so it can be pretty
+LHLVERSION = 1.05
+LHLVERSIONSTRING = "1.0.5"
 
 #check requirements/dependecies
 def checkrequirements():
@@ -57,16 +62,7 @@ def checkrequirements():
     print(os.popen("whereis winetricks").read())
     if os.popen("whereis winetricks").read() == "winetricks:\n":
         print("WINETRICKSNOTFOUND")
-        openpopup("Missing Winetricks","Winetricks could not be found! Please install Winetricks\nso Linux Hammer Launcher can function correctly.\
-\nOnce you have installed Winetricks, restart the program.\
-\n------\n\
-Debian/Ubuntu install command: 'sudo apt install winetricks'\n\
-Fedora install command: 'sudo dnf install winetricks'\n\
-Arch Linux install command: 'sudo pacman -S winetricks'\n\
-Void Linux install command: 'sudo xbps-install winetricks'\
-\n------\n\
-If you believe this is a mistake, you can click\n\'Continue' to ignore this warning.",\
-        "Quit",False,"Continue",None)
+        openpopup("Missing Winetricks","Winetricks could not be found! Please install Winetricks\nso Linux Hammer Launcher can function correctly.\nOnce you have installed Winetricks, restart the program.\n------\nDebian/Ubuntu install command: 'sudo apt install winetricks'\nFedora install command: 'sudo dnf install winetricks'\nArch Linux install command: 'sudo pacman -S winetricks'\nVoid Linux install command: 'sudo xbps-install winetricks'\n------\nIf you believe this is a mistake, you can click\n'Continue' to ignore this warning.","Quit",False,"Continue",None)
         if btnresult == False:
             exit()
 
@@ -74,15 +70,7 @@ If you believe this is a mistake, you can click\n\'Continue' to ignore this warn
     print(os.popen("whereis zstd").read())
     if os.popen("whereis zstd").read() == "zstd:\n":
         print("ZSTDISNOTFOUND")
-        openpopup("Missing zstd","WARNING: zstd is not on your system! You must install zstd,\nor else you will be unable to set up a Hammer instance.\nOnce you have installed zstd, restart the program.\
-\n------\n\
-Debian/Ubuntu install command: 'sudo apt install zstd'\n\
-Fedora install command: 'sudo dnf install zstd'\n\
-Arch Linux install command: 'sudo pacman -S zstd'\n\
-Void Linux install command: 'sudo xbps-install zstd'\
-\n------\n\
-If you believe this is a mistake, you can click\n\'Continue' to ignore this warning.",\
-        "Quit",False,"Continue",None)
+        openpopup("Missing zstd","WARNING: zstd is not on your system! You must install zstd,\nor else you will be unable to set up a Hammer instance.\nOnce you have installed zstd, restart the program.\n------\nDebian/Ubuntu install command: 'sudo apt install zstd'\nFedora install command: 'sudo dnf install zstd'\nArch Linux install command: 'sudo pacman -S zstd'\nVoid Linux install command: 'sudo xbps-install zstd'\n------\nIf you believe this is a mistake, you can click\n'Continue' to ignore this warning.","Quit",False,"Continue",None)
         if btnresult == False:
             exit()
 
@@ -92,17 +80,11 @@ If you believe this is a mistake, you can click\n\'Continue' to ignore this warn
         print("NOT X86-64!")
         print(os.popen("whereis wine").read())
         if os.popen("whereis wine").read() == "wine:\n":
-            openpopup("Different Architecture","WARNING: You are not using a x86-64 system!\nIf you are using a x86-64 emulator, make sure it is\n configured correctly before using Linux Hammer Launcher.\
-\n------\n\
-If you believe this is a mistake, you can click\n\'Continue' to ignore this warning.",\
+            openpopup("Different Architecture","WARNING: You are not using a x86-64 system!\nIf you are using a x86-64 emulator, make sure it is\n configured correctly before using Linux Hammer Launcher.\n------\nIf you believe this is a mistake, you can click\n\'Continue' to ignore this warning.",\
         "Quit",False,"Continue",None)
         else:
             if state_usesyswine == False:
-                openpopup("Notice","You are not using a x86-64 system. However, Wine was detected on your system.\nPlease make sure Use System Wine is enabled in the settings,\nso LHL can use a version of Wine that works on your system.\
-\n------\n\
-Support for non x86-64 systems is experimental and\n\
-things may not work. Use this at your own risk!\
-                ","OK",None,"",None)
+                openpopup("Notice","You are not using a x86-64 system. However, Wine was detected on your system.\nPlease make sure Use System Wine is enabled in the settings,\nso LHL can use a version of Wine that works on your system.\n------\nSupport for non x86-64 systems is experimental and\nthings may not work. Use this at your own risk!","OK",None,"",None)
         if btnresult == False:
             exit()
 
@@ -2331,6 +2313,10 @@ def rendersettingswindow():
     #alert
     lbl = Label(root, text = "Options followed by a '*' only apply during Hammer setup.", bg=colors_framebackground, fg=colors_tertiarytext, font=(style_font, style_fontsize))
     lbl.grid(row=10, column=1, sticky="w", pady=(7, 10))
+
+    #alert
+    lbl = Label(root, text = LHLVERSIONSTRING, bg=colors_framebackground, fg=colors_tertiarytext, font=(style_font, style_fontsize))
+    lbl.grid(row=11, column=1, sticky="es")
     
     
     #back
