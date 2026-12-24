@@ -108,16 +108,16 @@ You will then be prompted to enter the game directory of the game you want to ma
 
 If you're not already using Proton for a game, you'll need to enable Proton for that game **temporarily** in Steam. This is so required files for Hammer to work is available.
 
-To do that, right-click on the game in the game list, select **Properties**, choose **Compatability** in the popup dialog, enable the checkbox for forcing Steam Play, and set the dropdown to any Proton version.
+To do that, right-click on the game in your library and select *Properties*, then choose *Compatability* in the popup dialog, then enable the checkbox for forcing Steam Play, and finally set the dropdown to any Proton version.
 
-Once you do so, close the popup and click on **Update**. Linux Hammer Launcher will automatically continue when it detects the needed files.
+Once you do so, close the popup and click on *Update*. Linux Hammer Launcher will automatically continue setup when it detects the needed files.
 
 **NOTE:** If you're setting up Portal 2, Left 4 Dead or Left 4 Dead 2, you'll be also required to download the authoring tools for that game.
 You can download and install the authoring tools for your game in Steam by searching for it in your library. 
 
 If you're using a supported game, all setup from this point should be automatic. Hammer will auto launch itself at some points to help set itself up.
 
-If not, you'll need to manually download Hammer++ for your game from the [official website](https://ficool2.github.io/HammerPlusPlus-Website/) and install it yourself.
+If not, you'll need to manually download Hammer++ (and Tools++ if your game supports it) for your game from the [Hammer++ website](https://ficool2.github.io/HammerPlusPlus-Website/) and install it yourself by copying it into the bin (and binwin folder if it's there.)
 
 Once Linux Hammer Launcher is done setting up, you can safely disable Proton by following the steps you did before for enabling Proton, but this time *disabling* the checkbox for forcing Steam Play.
  
@@ -128,11 +128,11 @@ You can now launch the Hammer/Hammer++ instance for your game. If an update is a
 
 If you're having any issues with a Hammer/Hammer++ instance, you can delete it entirely.
 
-To do so, press the *Delete Hammer* button on the main menu. Linux Hammer Launcher will then enter Delete Mode.
+To do so, select the *Delete Hammer* button on the main menu. Linux Hammer Launcher will then enter Delete Mode.
 
-Once you click on **ANY** Hammer/Hammer++ instance, it will ask you if you want to delete it. If you're sure, click *Continue*. Linux Hammer Launcher will automatically delete that instance for you.
+Once you select any Hammer/Hammer++ instance, a popup will ask you if you want to delete that instance. If you're 100% sure, select *Continue*. Linux Hammer Launcher will automatically delete that instance for you.
 
-You can then hit *Exit Delete Mode* to return to the main menu.
+You can then select *Exit Delete Mode* to return to the main menu.
 
 ## Changing Settings
 
@@ -156,7 +156,7 @@ If you'd like to change some settings in Linux Hammer Launcher, you can do so by
 
 ---
 
-Once you're done changing things to how you like, you can press the *Back* button to return to the main menu.
+Once you're done changing things to how you like, you can select the *Back* button to return to the main menu.
 
 ## Troubleshooting
 - If a recent game/Hammer++ update broke that game's Hammer instance, you should try running the setup for your game again. **Make sure to enable Proton (and use the correct branch for Garry's Mod) for your game before running setup again, or else the game's files won't be properly be copied to binwin!**
