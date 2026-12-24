@@ -1573,7 +1573,7 @@ def downloadwine():
                 else:
                     startmainwindow()
         #extract wine9 targz
-        tateandprint("Downloaded Wine 9.0.1! \nExtracting Wine...")
+        print("Downloaded Wine 9.0.1! \nExtracting Wine...")
         os.system("cd " + configpath + "runner/" + " && tar --use-compress-program=unzstd -xvf " + configpath + "runner/wine-9.0.1.tar.zst")
         #rename extracted wine files from usr to wine-9.0.1
         print("Naming wine folder... \n Deleting downloaded archive...")
