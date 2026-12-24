@@ -163,7 +163,7 @@ Once you're done changing things to how you like, you can press the *Back* butto
 - If a Hammer++ instance isn't properly updating, you might have to manually update it. Make sure to copy the contents of the zip into the binwin folder as well, if it exists.
 - If Hammer++ is crashing on launch, it might be worth deleting the wineprefix LHL uses in ~/.config/linuxhammerlauncher/prefix. **You ***MUST*** run setup for a game again before launching the Hammer++ instance.**
 - If Linux Hammer Launcher's appimage isn't working, it may be because you overwrote/merged the old release with the new one. You must delete the old release (_internal folder & Linux Hammer Launcher.appimage) if you are putting the new release in the same folder. If that doesn't fix it, try cloning the repository and run LHL from source.
-- If your Hammer instances are having rendering issues or not launching correctly, make sure Use System Wine is off.
+- If your Hammer instances are having rendering issues or not launching correctly, make sure Use System Wine is off (if using a x86-64 system).
 - A fix for your issue may not be in a release yet. Try cloning the repository and running LHL from the source code.
 - If you are using a system that isn't x86-64, make sure that Wine is installed, and Use System Wine is enabled.
 
