@@ -40,8 +40,6 @@ import getpass
 
 -test tools++ with all games. since tools++ now supports every game apparently.. now we can probably just set up tools++ for every game without any issue. hopefully.
 
-- checkrequirements is bugged and if multiple requirements are not met they get overwritten. openpopup doesn't work as
-
 '''
 #--------
 
@@ -730,32 +728,6 @@ def subwindow(subwintype):
 
     root.update()
     
-    #archcheck
-    if subwintype == 'invalidarchitecture':
-        lbl = Label(root, text = "WARNING: You are not using a x86-64 system!\n If you are using a x86-64 emulator, make sure it is\n configured correctly before using LHL.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=0, column=0)
-        lbl = Label(root, text = "------", bg=colors_background, fg=colors_secondarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=1, column=0)
-        lbl = Label(root, text = "If you believe this is a mistake and would wish to continue,\n you can click 'Continue'.", \
-        bg=colors_background, fg=colors_tertiarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=2, column=0, ipadx=10)
-
-        # button frame
-        btnfr = Frame(root, bg=colors_background)
-        btnfr.grid(row=3, column=0, pady=10)
-
-        # quit button
-        quitbutton = Button(btnfr, text = "Quit", fg=colors_primarytext, command=lambda: exit(), bg=colors_framebackground, \
-        activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, highlightthickness=0)
-        quitbutton.grid(row=4, column=0, padx=10, sticky="e")
-
-        # continue button
-        continuebtn = Button(btnfr, text = "Continue", fg=colors_primarytext, command=lambda: startmainwindow(), bg=colors_framebackground, \
-        activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, highlightthickness=0)
-        continuebtn.grid(row=4, column=1, sticky="w")
-
-        root.update()
-
     #wine set up window
     if subwintype == 'winesetup':
         #root.geometry('210x100')
