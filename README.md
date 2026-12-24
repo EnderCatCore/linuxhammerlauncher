@@ -167,4 +167,4 @@ Once you're done changing things to how you like, you can press the *Back* butto
 - A fix for your issue may not be in a release yet. Try cloning the repository and running LHL from the source code.
 - If you are using a system that isn't x86-64, make sure that Wine is installed, and Use System Wine is enabled. **The releases are only for x86-64 systems, so make sure to run LHL from source.**
 
-If these steps don't work, please create an issue and tell us which game you're using LHL with alongside your issue. **If we can't figure out how to fix something, we won't be able to provide support. We cannot guarantee that we can fix every issue. If you have a fix for an issue, feel free to open a pull request.**
+If these steps don't work, please create an issue and tell us which game you're using LHL with alongside your issue. If you're using a non x86-64 system, please include that in your issue. **If we can't figure out how to fix something, we won't be able to provide support. We cannot guarantee that we can fix every issue. If you have a fix for an issue, feel free to open a pull request.**
