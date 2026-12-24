@@ -70,7 +70,7 @@ If you can't change executable permissions using your file manager, try running 
 chmod +x ./Linux\ Hammer\ Launcher
 ```
 
-## Running LHL from source
+## Running Linux Hammer Launcher from source
 If you can't run Linux Hammer Launcher's binary version for any reason, or you want to modifiy LHL, or you're using a system that isn't x86-64... you can run it from source.
 
 ### Prerequisites
@@ -88,7 +88,7 @@ sudo dnf install git wine winetricks zstd python3 python3-tkinter python3-reques
 python3 -m pip install crossfiledialog
 ```
 
-### Using LHL from source
+### Using Linux Hammer Launcher from source
 ```
 git clone https://github.com/EnderCatCore/linuxhammerlauncher.git
 cd linuxhammerlauncher
