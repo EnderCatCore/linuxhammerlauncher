@@ -24,6 +24,12 @@ You can install the required dependencies on Debian-based distros by running the
 sudo apt update
 sudo apt install wine winetricks zstd python3
 ```
+For Fedora-based distros:
+```
+sudo dnf update
+sudo dnf install wine winetricks zstd python3
+```
+
 
 Please note that immutable distros (such as SteamOS and Bazzite) will most likely **not** work with Linux Hammer Launcher. You can try, but don't be surprised if it won't launch or run correctly. 
 
@@ -72,6 +78,13 @@ Debian-based distros:
 ```
 sudo apt update
 sudo apt install git wine winetricks zstd python3 python3-tk python3-requests python3-pip
+python3 -m pip install crossfiledialog
+```
+
+Fedora-based distros:
+```
+sudo dnf update
+sudo dnf install git wine winetricks zstd python3 python3-tkinter python3-requests python3-pip
 python3 -m pip install crossfiledialog
 ```
 
