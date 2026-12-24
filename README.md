@@ -71,7 +71,7 @@ chmod +x ./Linux\ Hammer\ Launcher
 ```
 
 ## Cloning LHL from source
-If you can't run Linux Hammer Launcher's binary version for any reason, or you want to modifiy LHL... you can run it from source.
+If you can't run Linux Hammer Launcher's binary version for any reason, or you want to modifiy LHL, or you're using a system that isn't x86-64... you can run it from source.
 
 ### Prerequisites
 Debian-based distros:
