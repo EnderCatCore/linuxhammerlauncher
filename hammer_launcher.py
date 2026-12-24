@@ -40,6 +40,8 @@ import getpass
 
 -test tools++ with all games. since tools++ now supports every game apparently.. now we can probably just set up tools++ for every game without any issue. hopefully.
 
+- checkrequirements is bugged and if multiple requirements are not met they get overwritten. openpopup doesn't work as
+
 '''
 #--------
 
@@ -50,19 +52,61 @@ half life source (might be easy if we snag the gameinfo? im guessing we can reus
 print("if youre opening this in the terminal because something went wrong, im sorry.")
 
 
-#check deps
-def checkdependencies():
+#check requirements/dependecies
+def checkrequirements():
     #check if winetricks is installed
+
     print(os.popen("whereis winetricks").read())
     if os.popen("whereis winetricks").read() == "winetricks:\n":
         print("WINETRICKSNOTFOUND")
-        subwindow("winetricksnotfound")
-    
+        openpopup("Missing Winetricks","Winetricks could not be found! Please install Winetricks\nso Linux Hammer Launcher can function correctly.\
+\nOnce you have installed Winetricks, restart the program.\
+\n------\n\
+Debian/Ubuntu install command: 'sudo apt install winetricks'\n\
+Fedora install command: 'sudo dnf install winetricks'\n\
+Arch Linux install command: 'sudo pacman -S winetricks'\n\
+Void Linux install command: 'sudo xbps-install winetricks'\
+\n------\n\
+If you believe this is a mistake, you can click\n\'Continue' to ignore this warning.",\
+        "Quit",False,"Continue",None)
+        if btnresult == False:
+            exit()
+
     #check if zstd is installed
     print(os.popen("whereis zstd").read())
     if os.popen("whereis zstd").read() == "zstd:\n":
         print("ZSTDISNOTFOUND")
-        subwindow("zstdnotfound")
+        openpopup("Missing zstd","WARNING: zstd is not on your system! You must install zstd,\nor else you will be unable to set up a Hammer instance.\nOnce you have installed zstd, restart the program.\
+\n------\n\
+Debian/Ubuntu install command: 'sudo apt install zstd'\n\
+Fedora install command: 'sudo dnf install zstd'\n\
+Arch Linux install command: 'sudo pacman -S zstd'\n\
+Void Linux install command: 'sudo xbps-install zstd'\
+\n------\n\
+If you believe this is a mistake, you can click\n\'Continue' to ignore this warning.",\
+        "Quit",False,"Continue",None)
+        if btnresult == False:
+            exit()
+
+    #check system architecture
+    print(os.popen("uname -m").read())
+    if not os.popen("uname -m").read() == "x86_64\n":
+        print("NOT X86-64!")
+        print(os.popen("whereis wine").read())
+        if os.popen("whereis wine").read() == "wine:\n":
+            openpopup("Different Architecture","WARNING: You are not using a x86-64 system!\nIf you are using a x86-64 emulator, make sure it is\n configured correctly before using Linux Hammer Launcher.\
+\n------\n\
+If you believe this is a mistake, you can click\n\'Continue' to ignore this warning.",\
+        "Quit",False,"Continue",None)
+        else:
+            if state_usesyswine == False:
+                openpopup("Notice","You are not using a x86-64 system. However, Wine was detected on your system.\nPlease make sure Use System Wine is enabled in the settings,\nso LHL can use a version of Wine that works on your system.\
+\n------\n\
+Support for non x86-64 systems is experimental and\n\
+things may not work. Use this at your own risk!\
+                ","OK",None,"",None)
+        if btnresult == False:
+            exit()
 
 #fallback settings, set these, then apply settings.ini, that way if settings.ini is freaked and doesnt have a value the program doesnt frickigng die
 state_htype = False
@@ -686,74 +730,30 @@ def subwindow(subwintype):
 
     root.update()
     
-    #winetrickscheck
-    if subwintype == 'winetricksnotfound':
-        lbl = Label(root, text = "WARNING: winetricks is not installed!\nPlease install winetricks for the launcher to function properly. \nOnce you have \
-installed winetricks, restart the program.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
+    #archcheck
+    if subwintype == 'invalidarchitecture':
+        lbl = Label(root, text = "WARNING: You are not using a x86-64 system!\n If you are using a x86-64 emulator, make sure it is\n configured correctly before using LHL.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
         lbl.grid(row=0, column=0)
         lbl = Label(root, text = "------", bg=colors_background, fg=colors_secondarytext, font=(style_font, style_fontsize))
         lbl.grid(row=1, column=0)
-        lbl = Label(root, text = "Debian/Ubuntu install command: 'sudo apt install winetricks'\n\
-Fedora install command: 'sudo dnf install winetricks'\n\
-Arch Linux install command: 'sudo pacman -S winetricks'\n\
-Void Linux install command: 'sudo xbps-install winetricks'",\
-        bg=colors_background, fg=colors_tertiarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=2, column=0)
-        lbl = Label(root, text = "------", bg=colors_background, fg=colors_secondarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=3, column=0)
-        lbl = Label(root, text = "If you believe this is a mistake, you can click\n 'Continue' to ignore this warning.", \
-        bg=colors_background, fg=colors_tertiarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=4, column=0, ipadx=10)
-        
-        # button frame
-        btnfr = Frame(root, bg=colors_background)
-        btnfr.grid(row=5, column=0, pady=10)
-
-        # quit button  
-        quitbutton = Button(btnfr, text = "Quit", fg=colors_primarytext, command=lambda: exit(), bg=colors_framebackground, \
-        activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, highlightthickness=0)
-        quitbutton.grid(row=5, column=0, padx=10, sticky="e")
-
-        # continue button
-        continuebtn = Button(btnfr, text = "Continue", fg=colors_primarytext, command=lambda: startmainwindow(), bg=colors_framebackground, \
-        activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, highlightthickness=0)
-        continuebtn.grid(row=5, column=1, sticky="w")
-        
-        root.update()
-
-    #zstdcheck
-    if subwintype == 'zstdnotfound':
-        lbl = Label(root, text = "WARNING: zstd is not installed!\nPlease install zstd for the launcher to function properly. \nOnce you have \
-installed zstd, restart the program.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=0, column=0)
-        lbl = Label(root, text = "------", bg=colors_background, fg=colors_secondarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=1, column=0)
-        lbl = Label(root, text = "Debian/Ubuntu install command: 'sudo apt install zstd'\n\
-Fedora install command: 'sudo dnf install zstd'\n\
-Arch Linux install command: 'sudo pacman -S zstd'\n\
-Void Linux install command: 'sudo xbps-install zstd'",\
-        bg=colors_background, fg=colors_tertiarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=2, column=0)
-        lbl = Label(root, text = "------", bg=colors_background, fg=colors_secondarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=3, column=0)
         lbl = Label(root, text = "If you believe this is a mistake and would wish to continue,\n you can click 'Continue'.", \
         bg=colors_background, fg=colors_tertiarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=4, column=0, ipadx=10)
-        
+        lbl.grid(row=2, column=0, ipadx=10)
+
         # button frame
         btnfr = Frame(root, bg=colors_background)
-        btnfr.grid(row=5, column=0, pady=10)
+        btnfr.grid(row=3, column=0, pady=10)
 
-        # quit button  
+        # quit button
         quitbutton = Button(btnfr, text = "Quit", fg=colors_primarytext, command=lambda: exit(), bg=colors_framebackground, \
         activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, highlightthickness=0)
-        quitbutton.grid(row=5, column=0, padx=10, sticky="e")
+        quitbutton.grid(row=4, column=0, padx=10, sticky="e")
 
         # continue button
         continuebtn = Button(btnfr, text = "Continue", fg=colors_primarytext, command=lambda: startmainwindow(), bg=colors_framebackground, \
         activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, highlightthickness=0)
-        continuebtn.grid(row=5, column=1, sticky="w")
-        
+        continuebtn.grid(row=4, column=1, sticky="w")
+
         root.update()
 
     #wine set up window
@@ -1072,7 +1072,7 @@ def closelauncher():
 # start correct game
 game = "gmod";
 def launchhammer(game, title, version, lineupdate):
-    stateandprint("Set Wine Theme to None")
+    print("Set Wine Theme to None")
     with open(configpath + 'prefix/user.reg', 'r') as file:
         data = file.read()
         data = data.replace('"ThemeActive"="1"', '"ThemeActive"="0"')
@@ -1211,7 +1211,7 @@ def launchhammer(game, title, version, lineupdate):
             if os.popen("which wine64").read() == "":
                 openpopup("System Wine Error","Could not find your system wine installation.\nPlease disable Use System Wine in settings.",\
                 "OK",None,None,None)
-                root.quit()
+                exit()
             else:
                 print('WINEPREFIX="' + configpath + 'prefix/" ' + 'wine64 ' + '"' + game + '"')
                 os.system('WINEPREFIX="' + configpath + 'prefix/" ' + 'wine64 ' + '"' + game + '"')
@@ -1238,11 +1238,6 @@ def find_gameexe_line_numbers(file_path, target_word):
                 line_numbers.append(line_no)
     return line_numbers
 
-
-#state and print
-def stateandprint(string):
-    #this frick is crapped
-    print(string)
 
 #edit hammer config/settings
 def hammerconfig(binfolder, plusplusconfig):
@@ -1330,8 +1325,8 @@ def hammerconfig(binfolder, plusplusconfig):
         print("idk :3")
     else:
         bashfile = open(configpath + "/temp/temprunhammerbash.sh", "w")
-        print("'WINEPREFIX="' + configpath + prefix/" ' + configpath + 'runner/wine-9.0.1/bin/wine "' + combi3paths + hammer_exelocation + '"')
-        bashfile.write('WINEPREFIX="' + configpath + 'prefix/" ' + configpath + 'runner/wine-9.0.1/bin/wine "' + combi3paths + hammer_exelocation + '"')
+        print('WINEPREFIX="' + configpath + 'prefix/" ' + winepath + combi3paths + hammer_exelocation + '"')
+        bashfile.write('WINEPREFIX="' + configpath + 'prefix/" ' + winepath + combi3paths + hammer_exelocation + '"')
         bashfile.close()
         os.system("chmod +x " + configpath + "/temp/temprunhammerbash.sh")
         #keep starting hammer for increasing amounts of time until gameconfig is generated
@@ -1572,60 +1567,77 @@ def gameconfigmake(game):
 
 
 def downloadwine():
-    file_Path = configpath + 'runner/wine-9.0.1.tar.zst'
-    wine9url = "https://archive.archlinux.org/packages/w/wine/wine-9.0-1-x86_64.pkg.tar.zst"
-    #check if wine9 exists in runner folder, if it does not them download from arch repo (will work on any distro i think??????)
-    stateandprint("Checking if Wine 9 exists.")
-    print(os.path.exists(configpath + "runner/wine-9.0.1/"))
-    if os.path.exists(configpath + "runner/wine-9.0.1/") == False:
-        #download wine9
-        stateandprint("Downloading Wine 9.0.1")
+    global winepath
+    if state_usesyswine == False:
+        file_Path = configpath + 'runner/wine-9.0.1.tar.zst'
+        wine9url = "https://archive.archlinux.org/packages/w/wine/wine-9.0-1-x86_64.pkg.tar.zst"
+        #check if wine9 exists in runner folder, if it does not them download from arch repo (will work on any distro i think??????)
+        print("Checking if Wine 9 exists.")
+        print(os.path.exists(configpath + "runner/wine-9.0.1/"))
+        if os.path.exists(configpath + "runner/wine-9.0.1/") == False:
+            #download wine9
+            print("Downloading Wine 9.0.1")
         
-        try:
-            response = requests.get(wine9url)
-            if response.status_code == 200:
-                with open(file_Path, 'wb') as file:
-                    file.write(response.content)
-                stateandprint("Downloaded Wine 9.0.1!")
-            else:
-                stateandprint("Failed to download Wine 9. \n Check your internet connection?")
+            try:
+                response = requests.get(wine9url)
+                if response.status_code == 200:
+                    with open(file_Path, 'wb') as file:
+                        file.write(response.content)
+                    print("Downloaded Wine 9.0.1!")
+                else:
+                    print("Failed to download Wine 9. \n Check your internet connection?")
+                    openpopup("Failed to download Wine 9.","Failed to download Wine 9.\nTry checking your internet connection?",\
+                "Retry",True,"Exit",False)
+                    if btnresult == True:
+                        downloadwine()
+                    else:
+                        startmainwindow()
+            except:
+                print("Failed to download Wine 9. +2 \n Check your internet connection?")
                 openpopup("Failed to download Wine 9.","Failed to download Wine 9.\nTry checking your internet connection?",\
-			"Retry download",True,"Exit to menu",False)
+                "Retry",True,"Exit",False)
                 if btnresult == True:
                     downloadwine()
                 else:
                     startmainwindow()
-        except:
-            stateandprint("Failed to download Wine 9. +2 \n Check your internet connection?")
-            openpopup("Failed to download Wine 9.","Failed to download Wine 9.\nTry checking your internet connection?",\
-			"Retry download",True,"Exit to menu",False)
-            if btnresult == True:
-                downloadwine()
-            else:
-                startmainwindow()
-                
-    #extract wine9 targz
-        stateandprint("Downloaded Wine 9.0.1! \nExtracting Wine...")
+        #extract wine9 targz
+        tateandprint("Downloaded Wine 9.0.1! \nExtracting Wine...")
         os.system("cd " + configpath + "runner/" + " && tar --use-compress-program=unzstd -xvf " + configpath + "runner/wine-9.0.1.tar.zst")
         #rename extracted wine files from usr to wine-9.0.1
-        stateandprint("Naming wine folder... \n Deleting downloaded archive...")
+        print("Naming wine folder... \n Deleting downloaded archive...")
         os.system("mv " + configpath + "runner/usr/" + " " + configpath + "runner/wine-9.0.1/")
         #remove archive
         if os.path.exists(configpath + "runner/wine-9.0.1.tar.zst") == True:
             os.remove(configpath + "runner/wine-9.0.1.tar.zst")
-    elif os.path.exists(configpath + "runner/wine-9.0.1/") == True:
-        stateandprint("Wine 9 Exists! Continuing...")
+        elif os.path.exists(configpath + "runner/wine-9.0.1/") == True:
+            print("Wine 9 Exists! Continuing...")
     #check for prefix folder, if it doesnt exist, make it, dummy.
     if os.path.exists(configpath + "prefix/") == False:
         os.mkdir(configpath + "prefix/")
     #check for drive c in prefix folder, if its not there generate a wineprefix
+
+    winepath = configpath + 'runner/wine-9.0.1/bin/wine '
+    if state_usesyswine == True:
+        #fix for wine using wine64 as its name for some reason
+        winepath = "wine "
+        print(os.popen("which wine").read())
+        if os.popen("which wine").read() == "":
+            print("could not find wine. looking for wine64...")
+            if os.popen("which wine64").read() == "":
+                openpopup("System Wine Error","Could not find your system wine installation.\nPlease disable Use System Wine in Settings.\nSetup will now stop.",\
+                "OK",None,None,None)
+                exit()
+            else:
+                winepath = "wine64 "
+
+
     if os.path.exists(configpath + "prefix/drive_c/") == False:
-        stateandprint("Generating Wine Prefix...")
-        os.system('WINEPREFIX="' + configpath + 'prefix/" ' + configpath + 'runner/wine-9.0.1/bin/wine ' + 'wineboot')
+        print("Generating Wine Prefix...")
+        os.system('WINEPREFIX="' + configpath + 'prefix/" ' + winepath + 'wineboot')
         #replace systheme=1 in registry to 0 for lag improvement
         while os.path.exists(configpath + "prefix/user.reg") == False:
             pass
-        stateandprint("Set Wine Theme to None")
+        print("Set Wine Theme to None")
         with open(configpath + 'prefix/user.reg', 'r') as file:
             data = file.read()
             data = data.replace('"ThemeActive"="1"', '"ThemeActive"="0"')
@@ -1685,9 +1697,9 @@ def setuphammer():
         
             
         #install DXVK
-        stateandprint("Installing DXVK")
+        print("Installing DXVK")
         os.system('WINEPREFIX="' + configpath + 'prefix/" winetricks dxvk2030')
-        stateandprint("Installed DXVK! unless it didnt")
+        print("Installed DXVK! unless it didnt")
     setuphammer_askgame()
         
         
@@ -1783,9 +1795,9 @@ def setuphammer_part2():
                 if response.status_code == 200:
                     with open(file_Path, 'wb') as file:
                         file.write(response.content)
-                    stateandprint("Downloaded Tools++!")
+                    print("Downloaded Tools++!")
                 else:
-                    stateandprint("Failed to download Tools++. \n Check your internet connection?")
+                    print("Failed to download Tools++. \n Check your internet connection?")
                     openpopup(\
                     "Could Not Install Tools++","Tools++ could not be installed. \nThese are required for certain games like Team Fortress 2 to compile.\
 \nMake sure to manually install them later if your game requires it.","Continue",True,"",False)
@@ -2170,9 +2182,9 @@ def rendermainwindow():
 
     dummy = Frame(root,bg=colors_background,height=5)
     dummy.grid(sticky="w")
-    
+
     if launched == 1:
-        checkdependencies()
+        checkrequirements()
 
 def opendeletemodeconfirm():
     openpopup("Delete Hammer","You are about to enter delete mode!!\nAre you sure you wish to continue?","Continue",True,"Cancel",False)
@@ -2390,47 +2402,49 @@ def openpopup(dtitle,dtext,db1text,db1action,db2text,db2action):
     global btnresult
     global dialog
     btnresult = None
-    print("DIALOG OPENED")
+    print("POPUP OPENED")
     dialog = Toplevel()
-    dialog.focus()
+    dialog.wait_visibility()
     dialog.grab_set()
     dialog.title(dtitle)
     dialog.minsize(250,50)
     dialog.resizable(False, False)
     dialog.configure(bg=colors_framebackground)
     dialog.tk.call('wm','iconphoto',dialog._w, Image("photo", file=os.path.dirname(__file__)+"/assets/icon.png"))
-
-    dialog.bell()
-
-    padding = Frame(dialog,bg=colors_framebackground,height=10)
-    padding.grid(row=0, column=0, sticky="ew")
+    dialog.attributes("-topmost", True)
 
     lbl = Label(dialog,text=dtext, bg=colors_framebackground, fg=colors_primarytext, justify="center", font=(style_font, style_fontsize))
-    lbl.grid(row=1, column=0, sticky="ew")
-    print(dtext)
+    lbl.grid(row=1, column=0, sticky="ew",pady=10,columnspan=2)
+    print("Popup Text:\n"+dtext)
 
-    padding = Frame(dialog,bg=colors_framebackground,height=10)
-    padding.grid(row=2, column=0, sticky="ew")
+    btnfr = Frame(dialog, bg=colors_framebackground)
+    btnfr.grid(row=2, column=0, pady=10, sticky="w")
 
     if not (db1text == "" or db1text == None):
         btn1 = Button(dialog,text=db1text, fg=colors_primarytext, command=lambda: popupbtnhandler(db1action), bg=colors_framebackground, activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, anchor="w", highlightthickness=0)
-        btn1.grid(row=3, column=0)
-        print("added button 1")
+        teeemp=0
+        if not (db2text == "" or db2text == None):
+            teeemp=10
+        btn1.grid(row=2, column=0, padx=teeemp, sticky="e")
+        print("Popup Button 1 added: "+db1text)
     if not (db2text == "" or db2text == None):
         btn2 = Button(dialog,text=db2text, fg=colors_primarytext, command=lambda: popupbtnhandler(db2action), bg=colors_framebackground, activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, anchor="w", highlightthickness=0)
-        btn2.grid(row=3, column=1)
-        print("added button 2")
+        btn2.grid(row=2, column=1, sticky="w")
+        print("Popup Button 2 added: "+db2text)
 
     padding = Frame(dialog,bg=colors_framebackground,height=10)
     padding.grid(row=4, column=0, sticky="ew")
 
+
+    dialog.focus()
+    dialog.bell()
     dialog.wait_window()
 
 def popupbtnhandler(res):
     global btnresult
     global dialog
     btnresult=res
-    print("DIALOG CLOSED")
+    print("POPUP CLOSED")
     dialog.destroy()
     root.update()
 

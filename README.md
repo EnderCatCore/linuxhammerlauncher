@@ -152,5 +152,6 @@ Once you're done changing things to how you like, you can press the *Back* butto
 - If Linux Hammer Launcher's appimage isn't working, it may be because you overwrote/merged the old release with the new one. You must delete the old release (_internal folder & Linux Hammer Launcher.appimage) if you are putting the new release in the same folder. If that doesn't fix it, try cloning the repository and run LHL from source.
 - If your Hammer instances are having rendering issues or not launching correctly, make sure Use System Wine is off.
 - A fix for your issue may not be in a release yet. Try cloning the repository and running LHL from the source code.
+- If you are using a system that isn't x86-64, make sure that Wine is installed, and Use System Wine is enabled.
 
 If these steps don't work, please create an issue and tell us which game you're using LHL with alongside your issue. **If we can't figure out how to fix something, we won't be able to provide support. We cannot guarantee that we can fix every issue. If you have a fix for an issue, feel free to open a pull request.**
