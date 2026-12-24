@@ -1297,8 +1297,8 @@ def hammerconfig(binfolder, plusplusconfig):
         print("idk :3")
     else:
         bashfile = open(configpath + "/temp/temprunhammerbash.sh", "w")
-        print('WINEPREFIX="' + configpath + 'prefix/" ' + winepath + combi3paths + hammer_exelocation + '"')
-        bashfile.write('WINEPREFIX="' + configpath + 'prefix/" ' + winepath + combi3paths + hammer_exelocation + '"')
+        print('WINEPREFIX="' + configpath + 'prefix/" ' + winepath + '"' + combi3paths + hammer_exelocation + '"')
+        bashfile.write('WINEPREFIX="' + configpath + 'prefix/" ' + winepath + '"' + combi3paths + hammer_exelocation + '"')
         bashfile.close()
         os.system("chmod +x " + configpath + "/temp/temprunhammerbash.sh")
         #keep starting hammer for increasing amounts of time until gameconfig is generated
@@ -2313,12 +2313,16 @@ def rendersettingswindow():
     themenumbtn.grid(row=5, column=1, sticky="ew")
     themenumicn.grid(row=5, column=0, sticky="ew")
     
+    notrecommendedtext = "(not recommended)"
+    if not os.popen("uname -m").read() == "x86_64\n":
+        notrecommendedtext = "(recommended)"
+
 
     #system wine
     syswineicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_usesyswine).lower()+".png")
     syswineicn = Label(root, bg=colors_framebackground, image=syswineicon, anchor="e")
     syswineicn.image = syswineicon
-    syswinebtn = Button(root, text = "Use System Wine (not recommended)", fg=colors_primarytext, command=lambda: togglesettingstate("systemwine"), bg=colors_framebackground, \
+    syswinebtn = Button(root, text = "Use System Wine "+notrecommendedtext, fg=colors_primarytext, command=lambda: togglesettingstate("systemwine"), bg=colors_framebackground, \
     activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
     syswinebtn.grid(row=4, column=1, sticky="ew")
     syswineicn.grid(row=4, column=0, sticky="ew")
