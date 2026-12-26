@@ -146,12 +146,14 @@ If you'd like to change some settings in Linux Hammer Launcher, you can do so by
 | Disable Hammer++ update check | Yes/**NO** | No |
 | Use 'mapsrc' folder instead of 'maps' folder | **YES**/No | **YES** |
 | Use System Wine | Yes/**NO** | No |
+| Disable Linux Hammer Launcher update check | Yes/**NO** | No |
 | Current Theme | **VGUI**, SFM | No |
 
 - Use vanilla Hammer in setup: If you don't want to use Hammer++, you can enable this to use the stock version of Hammer already included with your game. Please note that using this on games that already support Hammer++ is **not recommended** and you may run into issues.
 - Disable Hammer++ update check: If you want to stay on a specific Hammer++ version, you can enable this to launch Hammer++ instances without being asked to update. **This applies to all instances of Hammer++.**
 - Use 'mapsrc' folder instead of 'maps' folder: If you prefer your default VMF location to use the *maps* folder instead of the *mapsrc* folder, you can enable this before you set up a Hammer instance. **Disabling this may cause issues for some games.**
 - Use System Wine: If you don't want to use Linux Hammer Launcher's built-in Wine, enable this to use your system's Wine binaries. **You will run into issues when using your system's Wine binaries, but it is usually required for non x86-64 systems.**
+- Disable Linux Hammer Launcher update check: If you don't want Linux Hammer Launcher to check for the latest version, you can enable this to open Linux Hammer Launcher without being asked to update.
 - Current Theme: Click on this to swap between the VGUI or SFM theme. 
 
 ---

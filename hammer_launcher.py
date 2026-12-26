@@ -2306,8 +2306,8 @@ def rendersettingswindow():
     themenumicn.image = themenumicon
     themenumbtn = Button(root, text = "Current Theme: " + themenames[state_theme], fg=colors_primarytext, command=lambda: togglesettingstate("themeswitch"), bg=colors_framebackground, \
     activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
-    themenumbtn.grid(row=5, column=1, sticky="ew")
-    themenumicn.grid(row=5, column=0, sticky="ew")
+    themenumbtn.grid(row=6, column=1, sticky="ew")
+    themenumicn.grid(row=6, column=0, sticky="ew")
     
     notrecommendedtext = "(not recommended)"
     if not os.popen("uname -m").read() == "x86_64\n":
