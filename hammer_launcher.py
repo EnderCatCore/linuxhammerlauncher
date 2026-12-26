@@ -1832,6 +1832,9 @@ def setuphammer_part2():
         response = requests.get(hammerplusplusversiontxt)
         if response.status_code == 200:
             version = response.text
+        else:
+            version = "8871"
+            print("couldnt get version number from online")
     except:
         version = "8871"
         print("couldnt get version number from online")
@@ -2359,6 +2362,28 @@ def togglesettingstate(statetomodif):
     writetosettings()
 
 btnresult = None
+
+def updatecheck():
+    try:
+        newversion = 1
+        lhlversiontxt = "https://raw.githubusercontent.com/EnderCatCore/linuxhammerlauncher/refs/heads/main/version.txt"
+        response = requests.get(lhlversiontxt)
+        if response.status_code == 200:
+            newversion = Float(response.text)
+        else:
+            print("failed to get the latest version of LHL")
+            return
+    except:
+        print("failed to get the latest version of LHL")
+        return
+
+    if (newversion > LHLVERSION):
+        openpopup("Update Available!","A new version of Linux Hammer Launcher is available!\nWould you like to download the new version?","No",None,"Yes",True)
+        if (btnresult):
+            webbrowser.open("https://github.com/EnderCatCore/linuxhammerlauncher/releases/latest")
+
+    return
+
 
 def openpopup(dtitle,dtext,db1text,db1action,db2text,db2action):
     global btnresult
