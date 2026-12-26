@@ -94,6 +94,7 @@ state_disablehppupdates = False
 state_theme = 0
 state_usemapsrc = True
 state_usesyswine = False
+state_disablelhlupdates = False
 
 # random number for tamas icon.
 # why? i cant decide on a single variant to use!!! too BAD
@@ -142,7 +143,7 @@ if os.path.exists(configpath + "games.txt") == False:
 #check for games config file, if it doesnt exist, make it, imbecile.
 if os.path.exists(configpath + "settings.ini") == False:
     settingsini = open(configpath + "settings.ini", 'w')
-    settingsini.write('[LHL Settings]\nstate_htype = False\nstate_disablehppupdates = False\nstate_theme = 0\nstate_usemapsrc = True')
+    settingsini.write('[LHL Settings]\nstate_htype = False\nstate_disablehppupdates = False\nstate_theme = 0\nstate_usemapsrc = True\nstate_disablelhlupdates = False')
     settingsini.close()
     print("settings ini not found, created new one.")
 
@@ -161,6 +162,7 @@ def writetosettings():
     'state_theme = ' + str(state_theme) + '\n'\
     'state_usemapsrc = ' + str(state_usemapsrc) + '\n'\
     'state_usesyswine = ' + str(state_usesyswine) + '\n'\
+    'state_disablelhlupdates = ' + str(state_disablelhlupdates) + '\n'\
     )
     settingsini.close()
 
@@ -171,6 +173,7 @@ def loadsettings():
     global state_theme
     global state_usemapsrc
     global state_usesyswine
+    global state_disablelhlupdates
     
     print("hello? this thing working???")
     #no it isnt sory :(
@@ -205,13 +208,20 @@ def loadsettings():
                 state_usemapsrc = True
             elif line[line.find(" = ") + 3:] == "False":
                 state_usemapsrc = False
-        if "state_usesyswine = " in line: #find and load H++ update setting
+        if "state_usesyswine = " in line: #find and load system wine setting
             print("Setting SysWine is:")
             print(line[line.find(" = ") + 3:])
             if line[line.find(" = ") + 3:] == "True":
                 state_usesyswine = True
             elif line[line.find(" = ") + 3:] == "False":
                 state_usesyswine = False
+        if "state_disablelhlupdates = " in line: #find and load LHL update setting
+            print("Setting LHLUpdate is:")
+            print(line[line.find(" = ") + 3:])
+            if line[line.find(" = ") + 3:] == "True":
+                state_disablelhlupdates = True
+            elif line[line.find(" = ") + 3:] == "False":
+                state_disablelhlupdates = False
             
 
 loadsettings()
@@ -2142,6 +2152,7 @@ def rendermainwindow():
 
     if launched == 1:
         checkrequirements()
+        updatecheck()
 
 def opendeletemodeconfirm():
     openpopup("Delete Hammer","You are about to enter delete mode!!\nAre you sure you wish to continue?","Continue",True,"Cancel",False)
@@ -2269,11 +2280,11 @@ def rendersettingswindow():
     hammertypebtn.grid(row=1, column=1, sticky="ew")
     hammertypeicn.grid(row=1, column=0, sticky="ew")
     
-    #disable updates
+    #disable h++ updates
     updatedisableicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_disablehppupdates).lower()+".png")
     updatedisableicn = Label(root, bg=colors_framebackground, image=updatedisableicon, anchor="e")
     updatedisableicn.image = updatedisableicon
-    updatedisablebtn = Button(root, text = "Disable Hammer++ update check", fg=colors_primarytext, command=lambda: togglesettingstate("disableupdates"), bg=colors_framebackground, \
+    updatedisablebtn = Button(root, text = "Disable Hammer++ update check", fg=colors_primarytext, command=lambda: togglesettingstate("disablehppupdates"), bg=colors_framebackground, \
     activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
     updatedisablebtn.grid(row=2, column=1, sticky="ew")
     updatedisableicn.grid(row=2, column=0, sticky="ew")
@@ -2312,7 +2323,15 @@ def rendersettingswindow():
     syswinebtn.grid(row=4, column=1, sticky="ew")
     syswineicn.grid(row=4, column=0, sticky="ew")
 
-    
+    #disable lhl updates
+    updatedisableicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_disablelhlupdates).lower()+".png")
+    updatedisableicn = Label(root, bg=colors_framebackground, image=updatedisableicon, anchor="e")
+    updatedisableicn.image = updatedisableicon
+    updatedisablebtn = Button(root, text = "Disable Linux Hammer Launcher update check", fg=colors_primarytext, command=lambda: togglesettingstate("disablelhlupdates"), bg=colors_framebackground, \
+    activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
+    updatedisablebtn.grid(row=5, column=1, sticky="ew")
+    updatedisableicn.grid(row=5, column=0, sticky="ew")
+
     #alert
     lbl = Label(root, text = "Options followed by a '*' only apply during Hammer setup.", bg=colors_framebackground, fg=colors_tertiarytext, font=(style_font, style_fontsize))
     lbl.grid(row=10, column=1, sticky="w", pady=(7, 10))
@@ -2335,14 +2354,15 @@ def togglesettingstate(statetomodif):
     global state_theme
     global state_usemapsrc
     global state_usesyswine
-    
+    global state_disablelhlupdates
+
     if statetomodif == "htype":
         state_htype = toggle_bool(state_htype)
         print("HTYPE CHANGED: "+str(state_htype))
         rendersettingswindow()
-    elif statetomodif == "disableupdates":
+    elif statetomodif == "disablehppupdates":
         state_disablehppupdates = toggle_bool(state_disablehppupdates)
-        print("DISABLEUPDATES CHANGED: "+str(state_disablehppupdates))
+        print("DISABLEH++UPDATES CHANGED: "+str(state_disablehppupdates))
         rendersettingswindow()
     elif statetomodif == "themeswitch":
         state_theme += 1
@@ -2359,17 +2379,24 @@ def togglesettingstate(statetomodif):
         state_usesyswine = toggle_bool(state_usesyswine)
         print("USESYSWINE CHANGED: "+str(state_usesyswine))
         rendersettingswindow()
+    elif statetomodif == "disablelhlupdates":
+        state_disablelhlupdates = toggle_bool(state_disablelhlupdates)
+        print("DISABLEH++UPDATES CHANGED: "+str(state_disablelhlupdates))
+        rendersettingswindow()
     writetosettings()
 
 btnresult = None
 
 def updatecheck():
+    if (state_disablelhlupdates):
+        return
+
     try:
         newversion = 1
         lhlversiontxt = "https://raw.githubusercontent.com/EnderCatCore/linuxhammerlauncher/refs/heads/main/version.txt"
         response = requests.get(lhlversiontxt)
         if response.status_code == 200:
-            newversion = Float(response.text)
+            newversion = float(response.text)
         else:
             print("failed to get the latest version of LHL")
             return
@@ -2378,9 +2405,12 @@ def updatecheck():
         return
 
     if (newversion > LHLVERSION):
+        print("lhlversion: "+LHLVERSION+"\nnewversion: "+newversion)
         openpopup("Update Available!","A new version of Linux Hammer Launcher is available!\nWould you like to download the new version?","No",None,"Yes",True)
         if (btnresult):
             webbrowser.open("https://github.com/EnderCatCore/linuxhammerlauncher/releases/latest")
+    else:
+        print("lhl is up to date!")
 
     return
 
