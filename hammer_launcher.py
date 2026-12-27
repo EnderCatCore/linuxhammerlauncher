@@ -3,7 +3,6 @@ import os
 import sys
 import getopt
 import requests
-import crossfiledialog
 import time
 import zipfile
 import json
@@ -42,6 +41,8 @@ import getpass
 
 -implement autoupdates. use a version.txt or smth and compare the version number in code using if LATESTVERSION > LHLVERSION or smth
 
+-implement cli/arguments for non gui usage
+
 '''
 
 #--------
@@ -57,6 +58,7 @@ LHLVERSIONSTRING = "1.0.5"
 
 #check requirements/dependecies
 def checkrequirements():
+    global crossfiledialog
     #check if winetricks is installed
 
     print(os.popen("whereis winetricks").read())
@@ -87,6 +89,15 @@ def checkrequirements():
                 openpopup("Notice","You are not using a x86-64 system. However, Wine was detected on your system.\nPlease make sure Use System Wine is enabled in the settings,\nso LHL can use a version of Wine that works on your system.\n------\nSupport for non x86-64 systems is experimental and\nthings may not work. Use this at your own risk!","OK",None,"",None)
         if btnresult == False:
             exit()
+
+    #crossfiledialog check
+    try:
+        import crossfiledialog
+    except:
+        openpopup("Missing Library","Crossfiledialog is missing from your Python installation.\nYou will be unable to use the Browse button during setup.","OK",None,"",None)
+
+def filepickererror():
+    openpopup("Missing Library","Crossfiledialog is missing from your Python installation.\nYou must copy the folder path into the text box.","OK",None,"",None)
 
 #fallback settings, set these, then apply settings.ini, that way if settings.ini is freaked and doesnt have a value the program doesnt frickigng die
 state_htype = False
@@ -424,10 +435,20 @@ def findgame():
     global freetocontinue
     global gamefolderpath
     global pathentrydir
-    
+
     if subwinpressable == 1:
         subwinpressable = 0
-        gamefolderpath = os.path.realpath(crossfiledialog.choose_folder()) + "/"
+        path = ""
+        try:
+            path = crossfiledialog.choose_folder("Select your game folder",homefolder)
+        except NameError:
+            filepickererror()
+        except Exception as e:
+            openpopup("Crossfiledialog Error","Unable to open your file browser. You must copy\nthe folder path manually into the text box. This is not caused by\nLinux Hammer Launcher.\n\nError info:\n"+str(e),"OK",None,"",None)
+        try:
+            gamefolderpath = os.path.realpath(path) + "/"
+        except:
+            openpopup("Invalid Folder Path","The folder you selected is invalid. Please select a different folder.","OK",None,"",None)
         print(gamefolderpath)
     pathentrydir=StringVar(value=gamefolderpath)
     subwindow("gamedirectorypicker")
@@ -442,7 +463,6 @@ def checkgamepath():
     gamefolderpath = os.path.realpath(pathentrydir.get())
     print(gamefolderpath)
     backupgamename = "na"
-    
     
     if not gamefolderpath.endswith("/"):
         gamefolderpath = gamefolderpath + "/"
@@ -480,11 +500,19 @@ def findtf():
     global pathentrydir
     global gamename 
     
-    
-    
     if subwinpressable == 1:
         subwinpressable = 0
-        tffolderpath = os.path.realpath(crossfiledialog.choose_folder()) + "/"
+        path = ""
+        try:
+            path = crossfiledialog.choose_folder("Select the Team Fortress 2 folder",homefolder)
+        except NameError:
+            filepickererror()
+        except Exception as e:
+            openpopup("Crossfiledialog Error","Unable to open your file browser. You must copy\nthe folder path manually into the text box. This is not caused by\nLinux Hammer Launcher.\n\nError info:\n"+str(e),"OK",None,"",None)
+        try:
+            tffolderpath = os.path.realpath(path) + "/"
+        except:
+            openpopup("Invalid Folder Path","The folder you selected is invalid. Please select a different folder.","OK",None,"",None)
         print(tffolderpath)
     pathentrydir=StringVar(value=tffolderpath)
     subwindow("tfdirectorypicker")
@@ -510,31 +538,6 @@ def checktfpath():
     elif os.path.exists(tffolderpath + "tf/") == True:
         freetocontinue = 1
         setuphammer_part2()
-    
-            
-#open file picker for hammer++ archive, if valid, extract to game winbin
-def installhammer():
-    successfulzip = 0
-    ziplocation = crossfiledialog.open_file()
-    hammerzip = zipfile.ZipFile(ziplocation, 'r')
-    zipcontents = hammerzip.namelist()
-    print(zipcontents)
-    for i in range(len(zipcontents)):
-        if "hammerplusplus.exe" in zipcontents[i]:
-            successfulzip = 1
-        else:
-            pass
-    
-    if successfulzip == 1:
-        print('ITS A HAMMAH (pluspkus')
-        for file in hammerzip.namelist():
-            if file.startswith('hammerplusplus_gmod_build8870/bin/'):
-                hammerzip.extract(file, gamefolderpath + 'binwin/')
-                os.system('cp -r "' + gamefolderpath + 'binwin/hammerplusplus_gmod_build8870')
-    else:
-        subwindow('hammerinstallinvalid')
-
-
 
 #detect if proton is installed, if not, recreate subwindow. this sucks and is stupif but idk how else to do it and idk if ubtton will work because itll just skip and GAH
 def checkproton():
@@ -931,7 +934,7 @@ window should auto-detect Left 4 Dead 2 Authoring Tools on its own.",
         lbl = Label(root, text = "Do not close this window!", bg=colors_background, fg=colors_tertiarytext, font=(style_font, style_fontsize))
         lbl.grid(row=2, column=0)
         root.update()
-    #hammer++ set up window THE CORRECT USED ONE
+    #hammer++ set up window if you freaked it up
     if subwintype == 'hammerenable':
         #root.geometry('600x140')
         #Put button here to open browser
@@ -941,33 +944,6 @@ window should auto-detect Left 4 Dead 2 Authoring Tools on its own.",
         lbl.grid(row=0, column=0)
         root.update()
         checkhammer()
-    #hammer++ install window
-    elif subwintype == 'hammerinstall':
-        #root.geometry('430x140')
-        lbl = Label(root, text = "Please download Hammer++ and select the downloaded archive for it.", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=0, column=0)
-        lbl = Label(root, text = "------", bg=colors_background, fg=colors_secondarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=1, column=0)
-        # Button here
-        lbl = Label(root, text = "You can install Hammer++ here:\nhttps://ficool2.github.io/HammerPlusPlus-Website/download.html", bg=colors_background, fg=colors_tertiarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=2, column=0)
-
-        root.update()
-        time.sleep(1)
-        installhammer()
-    #hammer++ install window if you freaked it up
-    elif subwintype == 'hammerinstallinvalid':
-        #root.geometry('423x140')
-        lbl = Label(root, text = "Hammer++ executable not found. Did you select the correct\narchive?", bg=colors_background, fg=colors_primarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=0, column=0)
-        lbl = Label(root, text = "------", bg=colors_background, fg=colors_secondarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=1, column=0)
-        # Button here
-        lbl = Label(root, text = "You can install Hammer++ here:\nhttps://ficool2.github.io/HammerPlusPlus-Website/download.html", bg=colors_background, fg=colors_tertiarytext, font=(style_font, style_fontsize))
-        lbl.grid(row=2, column=0)
-        root.update()
-        time.sleep(1)
-        installhammer()
     #installing tools plus plus
     elif subwintype == 'toolsplusplusinstall':
         #root.geometry('260x130')
