@@ -78,13 +78,17 @@ Debian-based distros:
 ```
 sudo apt update
 sudo apt install git wine winetricks zstd python3 python3-tk python3-requests python3-pip
-python3 -m pip install crossfiledialog
 ```
 
 Fedora-based distros:
 ```
 sudo dnf update
 sudo dnf install git wine winetricks zstd python3 python3-tkinter python3-requests python3-pip
+```
+
+### PIP Dependencies
+If you want the Browse button to work during Hammer setup, you also have to install crossfiledialog.
+```
 python3 -m pip install crossfiledialog
 ```
 
