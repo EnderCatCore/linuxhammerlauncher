@@ -2055,7 +2055,7 @@ def rendermainwindow():
     setupbtn = Button(optionsframe, text = "Set up Hammer", fg=colors_primarytext, command=lambda: setuphammer(), bg=colors_framebackground, \
     activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
     #settings button
-    settingsbtn = Button(optionsframe, text = "Settings", fg=colors_primarytext, command=lambda: startsettingswindow(), bg=colors_framebackground, \
+    settingsbtn = Button(optionsframe, text = "Settings", fg=colors_primarytext, command=lambda: opensettings(), bg=colors_framebackground, \
     activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
     #delete button
     deletebtn = Button(optionsframe, text = "Delete Hammer", fg=colors_primarytext, command=lambda: opendeletemodeconfirm(), bg=colors_framebackground, \
@@ -2230,98 +2230,114 @@ def renderdelwindow():
 
 
 
-
-def startsettingswindow():
-    global root
-    global optionsframe
-    
-    root.destroy()
-    root = Tk()
-    mainwindow()
-    rendersettingswindow()
-
-
-
-def rendersettingswindow():
-    global optionsframe
-    global root
-    root.configure(bg=colors_framebackground)
+def opensettings():
+    global settingsframe
+    print("SETTINGS OPENED")
+    settingsframe = Toplevel()
+    settingsframe.wait_visibility()
+    settingsframe.title("Settings")
+    settingsframe.minsize(500,200)
+    settingsframe.resizable(False, False)
+    settingsframe.configure(bg=colors_framebackground)
+    settingsframe.tk.call('wm','iconphoto',settingsframe._w, Image("photo", file=os.path.dirname(__file__)+"/assets/icon.png"))
+    #NOTE: tkinter doesn't work properly with KDE (and possibly other des). topmost is only used because otherwise the settings window can still go behind the root window, even with grab_set() being used.
+    settingsframe.wm_attributes('-topmost', 1)
 
     #use vanilla hammer
-    hammertypeicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_htype).lower()+".png")
-    hammertypeicn = Label(root, bg=colors_framebackground, image=hammertypeicon, anchor="e")
-    hammertypeicn.image = hammertypeicon
-    hammertypebtn = Button(root, text = "Use vanilla Hammer in setup*", fg=colors_primarytext, command=lambda: togglesettingstate("htype"), bg=colors_framebackground, \
+    hammertypebtn = Button(settingsframe, text = "Use vanilla Hammer in setup*", fg=colors_primarytext, command=lambda: togglesettingstate("htype"), bg=colors_framebackground, \
     activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
     hammertypebtn.grid(row=1, column=1, sticky="ew")
-    hammertypeicn.grid(row=1, column=0, sticky="ew")
-    
+
     #disable h++ updates
-    updatedisableicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_disablehppupdates).lower()+".png")
-    updatedisableicn = Label(root, bg=colors_framebackground, image=updatedisableicon, anchor="e")
-    updatedisableicn.image = updatedisableicon
-    updatedisablebtn = Button(root, text = "Disable Hammer++ update check", fg=colors_primarytext, command=lambda: togglesettingstate("disablehppupdates"), bg=colors_framebackground, \
+    updatedisablebtn = Button(settingsframe, text = "Disable Hammer++ update check", fg=colors_primarytext, command=lambda: togglesettingstate("disablehppupdates"), bg=colors_framebackground, \
     activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
     updatedisablebtn.grid(row=2, column=1, sticky="ew")
-    updatedisableicn.grid(row=2, column=0, sticky="ew")
-    
-    
+
     #use mapsrc folder
-    mapsrcuseicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_usemapsrc).lower()+".png")
-    mapsrcuseicn = Label(root, bg=colors_framebackground, image=mapsrcuseicon, anchor="e")
-    mapsrcuseicn.image = mapsrcuseicon
-    mapsrcusebtn = Button(root, text = "Use 'mapsrc' folder instead of 'maps' folder*", fg=colors_primarytext, command=lambda: togglesettingstate("mapsrcfolderuse"), bg=colors_framebackground, \
+    mapsrcusebtn = Button(settingsframe, text = "Use 'mapsrc' folder instead of 'maps' folder*", fg=colors_primarytext, command=lambda: togglesettingstate("mapsrcfolderuse"), bg=colors_framebackground, \
     activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
     mapsrcusebtn.grid(row=3, column=1, sticky="ew")
-    mapsrcuseicn.grid(row=3, column=0, sticky="ew")
-    
-    
-    #theme
-    themenumicon = Image("photo", file=os.path.dirname(__file__)+"/assets/graphics/theme_"+themenames[state_theme].lower()+".png")
-    themenumicn = Label(root, bg=colors_framebackground, image=themenumicon, anchor="e")
-    themenumicn.image = themenumicon
-    themenumbtn = Button(root, text = "Current Theme: " + themenames[state_theme], fg=colors_primarytext, command=lambda: togglesettingstate("themeswitch"), bg=colors_framebackground, \
-    activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
-    themenumbtn.grid(row=6, column=1, sticky="ew")
-    themenumicn.grid(row=6, column=0, sticky="ew")
-    
+
+    #system wine
     notrecommendedtext = "(not recommended)"
     if not os.popen("uname -m").read() == "x86_64\n":
         notrecommendedtext = "(recommended)"
+    syswinebtn = Button(settingsframe, text = "Use System Wine "+notrecommendedtext, fg=colors_primarytext, command=lambda: togglesettingstate("systemwine"), bg=colors_framebackground, \
+    activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
+    syswinebtn.grid(row=4, column=1, sticky="ew")
 
+    #disable lhl updates
+    lhlupdatedisablebtn = Button(settingsframe, text = "Disable Linux Hammer Launcher update check", fg=colors_primarytext, command=lambda: togglesettingstate("disablelhlupdates"), bg=colors_framebackground, \
+    activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
+    lhlupdatedisablebtn.grid(row=5, column=1, sticky="ew")
+
+    #theme
+    themenumicon = Image("photo", file=os.path.dirname(__file__)+"/assets/graphics/theme_"+themenames[state_theme].lower()+".png")
+    themenumicn = Label(settingsframe, bg=colors_framebackground, image=themenumicon, anchor="e")
+    themenumicn.image = themenumicon
+    themenumbtn = Button(settingsframe, text = "Current Theme: " + themenames[state_theme], fg=colors_primarytext, command=lambda: togglesettingstate("themeswitch"), bg=colors_framebackground, \
+    activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
+    themenumbtn.grid(row=6, column=1, sticky="ew")
+    themenumicn.grid(row=6, column=0, sticky="ew")
+
+    #notice
+    lbl = Label(settingsframe, text = "Options followed by a '*' only apply during Hammer setup.", bg=colors_framebackground, fg=colors_tertiarytext, font=(style_font, style_fontsize))
+    lbl.grid(row=10, column=1, sticky="w", pady=(7, 10))
+
+    #version number
+    lbl = Label(settingsframe, text = LHLVERSIONSTRING, bg=colors_framebackground, fg=colors_tertiarytext, font=(style_font, style_fontsize))
+    lbl.grid(row=11, column=1, sticky="es")
+
+    #back
+    settingsbackbtn = Button(settingsframe, text = "Back", fg=colors_primarytext, command=lambda: closesettings(), bg=colors_framebackground, \
+    activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, anchor="w", highlightthickness=0)
+    settingsbackbtn.grid(row=11, column=1, sticky="w")
+
+    updatesettingswindow()
+
+    settingsframe.focus()
+    settingsframe.lift()
+    settingsframe.grab_set()
+    root.wait_window(settingsframe)
+
+def closesettings():
+    settingsframe.grab_release()
+    settingsframe.destroy()
+    root.update()
+
+
+def updatesettingswindow():
+    settingsframe.configure(bg=colors_framebackground)
+
+    #use vanilla hammer
+    hammertypeicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_htype).lower()+".png")
+    hammertypeicn = Label(settingsframe, bg=colors_framebackground, image=hammertypeicon, anchor="e")
+    hammertypeicn.image = hammertypeicon
+    hammertypeicn.grid(row=1, column=0, sticky="ew")
+
+    #disable h++ updates
+    updatedisableicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_disablehppupdates).lower()+".png")
+    updatedisableicn = Label(settingsframe, bg=colors_framebackground, image=updatedisableicon, anchor="e")
+    updatedisableicn.image = updatedisableicon
+    updatedisableicn.grid(row=2, column=0, sticky="ew")
+
+    #use mapsrc folder
+    mapsrcuseicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_usemapsrc).lower()+".png")
+    mapsrcuseicn = Label(settingsframe, bg=colors_framebackground, image=mapsrcuseicon, anchor="e")
+    mapsrcuseicn.image = mapsrcuseicon
+    mapsrcuseicn.grid(row=3, column=0, sticky="ew")
 
     #system wine
     syswineicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_usesyswine).lower()+".png")
-    syswineicn = Label(root, bg=colors_framebackground, image=syswineicon, anchor="e")
+    syswineicn = Label(settingsframe, bg=colors_framebackground, image=syswineicon, anchor="e")
     syswineicn.image = syswineicon
-    syswinebtn = Button(root, text = "Use System Wine "+notrecommendedtext, fg=colors_primarytext, command=lambda: togglesettingstate("systemwine"), bg=colors_framebackground, \
-    activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
-    syswinebtn.grid(row=4, column=1, sticky="ew")
     syswineicn.grid(row=4, column=0, sticky="ew")
 
     #disable lhl updates
-    updatedisableicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_disablelhlupdates).lower()+".png")
-    updatedisableicn = Label(root, bg=colors_framebackground, image=updatedisableicon, anchor="e")
-    updatedisableicn.image = updatedisableicon
-    updatedisablebtn = Button(root, text = "Disable Linux Hammer Launcher update check", fg=colors_primarytext, command=lambda: togglesettingstate("disablelhlupdates"), bg=colors_framebackground, \
-    activebackground=colors_framebackground, highlightbackground=colors_framebackground,activeforeground='white', relief="flat", font=(style_font, style_fontsize), borderwidth=0, anchor="w", highlightthickness=0)
-    updatedisablebtn.grid(row=5, column=1, sticky="ew")
-    updatedisableicn.grid(row=5, column=0, sticky="ew")
-
-    #alert
-    lbl = Label(root, text = "Options followed by a '*' only apply during Hammer setup.", bg=colors_framebackground, fg=colors_tertiarytext, font=(style_font, style_fontsize))
-    lbl.grid(row=10, column=1, sticky="w", pady=(7, 10))
-
-    #alert
-    lbl = Label(root, text = LHLVERSIONSTRING, bg=colors_framebackground, fg=colors_tertiarytext, font=(style_font, style_fontsize))
-    lbl.grid(row=11, column=1, sticky="es")
-    
-    
-    #back
-    settingsbackbtn = Button(root, text = "Back", fg=colors_primarytext, command=lambda: startmainwindow(), bg=colors_framebackground, \
-    activebackground=colors_highlight, highlightbackground=colors_highlight,activeforeground='white', font=(style_font, style_fontsize), borderwidth=1, anchor="w", highlightthickness=0)
-    settingsbackbtn.grid(row=11, column=1, sticky="w")
-    
+    lhlupdatedisableicon = Image("photo", file=os.path.dirname(__file__)+style_graphicspath+"tick_"+str(state_disablelhlupdates).lower()+".png")
+    lhlupdatedisableicn = Label(settingsframe, bg=colors_framebackground, image=lhlupdatedisableicon, anchor="e")
+    lhlupdatedisableicn.image = lhlupdatedisableicon
+    lhlupdatedisableicn.grid(row=5, column=0, sticky="ew")
 
 #setting tick toggle
 def togglesettingstate(statetomodif):
@@ -2335,31 +2351,32 @@ def togglesettingstate(statetomodif):
     if statetomodif == "htype":
         state_htype = toggle_bool(state_htype)
         print("HTYPE CHANGED: "+str(state_htype))
-        rendersettingswindow()
     elif statetomodif == "disablehppupdates":
         state_disablehppupdates = toggle_bool(state_disablehppupdates)
         print("DISABLEHPPUPDATES CHANGED: "+str(state_disablehppupdates))
-        rendersettingswindow()
-    elif statetomodif == "themeswitch":
+    elif statetomodif == "mapsrcfolderuse":
+        state_usemapsrc = toggle_bool(state_usemapsrc)
+        print("USEMAPSRC CHANGED: "+str(state_usemapsrc))
+    elif statetomodif == "systemwine":
+        state_usesyswine = toggle_bool(state_usesyswine)
+        print("USESYSWINE CHANGED: "+str(state_usesyswine))
+    elif statetomodif == "disablelhlupdates":
+        state_disablelhlupdates = toggle_bool(state_disablelhlupdates)
+        print("DISABLELHLUPDATES CHANGED: "+str(state_disablelhlupdates))
+    if statetomodif == "themeswitch":
         state_theme += 1
         if state_theme > len(themenames) - 1:
             state_theme = 0
         print("THEME CHANGED: "+str(themenames[state_theme].lower()))
         updatetheme()
-        startsettingswindow()
-    elif statetomodif == "mapsrcfolderuse":
-        state_usemapsrc = toggle_bool(state_usemapsrc)
-        print("USEMAPSRC CHANGED: "+str(state_usemapsrc))
-        rendersettingswindow()
-    elif statetomodif == "systemwine":
-        state_usesyswine = toggle_bool(state_usesyswine)
-        print("USESYSWINE CHANGED: "+str(state_usesyswine))
-        rendersettingswindow()
-    elif statetomodif == "disablelhlupdates":
-        state_disablelhlupdates = toggle_bool(state_disablelhlupdates)
-        print("DISABLELHLUPDATES CHANGED: "+str(state_disablelhlupdates))
-        rendersettingswindow()
-    writetosettings()
+        closesettings()
+        startmainwindow()
+        writetosettings()
+        opensettings()
+        #WARNING: changing the theme will pause this function until settings is closed. do NOT add anything after opensettings!!!!!.
+    else:
+        updatesettingswindow()
+        writetosettings()
 
 btnresult = None
 
@@ -2398,12 +2415,12 @@ def openpopup(dtitle,dtext,db1text,db1action,db2text,db2action):
     print("POPUP OPENED")
     dialog = Toplevel()
     dialog.wait_visibility()
-    dialog.grab_set()
     dialog.title(dtitle)
     dialog.minsize(250,50)
     dialog.resizable(False, False)
     dialog.configure(bg=colors_framebackground)
     dialog.tk.call('wm','iconphoto',dialog._w, Image("photo", file=os.path.dirname(__file__)+"/assets/icon.png"))
+    #NOTE: tkinter doesn't work properly with KDE (and possibly other des). topmost is only used because otherwise the popup window can still go behind the root window, even with grab_set() being used.
     dialog.attributes("-topmost", True)
 
     lbl = Label(dialog,text=dtext, bg=colors_framebackground, fg=colors_primarytext, justify="center", font=(style_font, style_fontsize))
@@ -2431,7 +2448,8 @@ def openpopup(dtitle,dtext,db1text,db1action,db2text,db2action):
 
     dialog.focus()
     dialog.bell()
-    dialog.wait_window()
+    dialog.grab_set()
+    root.wait_window(dialog)
 
 def popupbtnhandler(res):
     global btnresult
