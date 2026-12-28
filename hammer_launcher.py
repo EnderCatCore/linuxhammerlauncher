@@ -2338,7 +2338,7 @@ def togglesettingstate(statetomodif):
         rendersettingswindow()
     elif statetomodif == "disablehppupdates":
         state_disablehppupdates = toggle_bool(state_disablehppupdates)
-        print("DISABLEH++UPDATES CHANGED: "+str(state_disablehppupdates))
+        print("DISABLEHPPUPDATES CHANGED: "+str(state_disablehppupdates))
         rendersettingswindow()
     elif statetomodif == "themeswitch":
         state_theme += 1
@@ -2357,7 +2357,7 @@ def togglesettingstate(statetomodif):
         rendersettingswindow()
     elif statetomodif == "disablelhlupdates":
         state_disablelhlupdates = toggle_bool(state_disablelhlupdates)
-        print("DISABLEH++UPDATES CHANGED: "+str(state_disablelhlupdates))
+        print("DISABLELHLUPDATES CHANGED: "+str(state_disablelhlupdates))
         rendersettingswindow()
     writetosettings()
 
